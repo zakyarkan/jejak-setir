@@ -15,10 +15,10 @@ const DEFAULT_VEHICLES = ['Mobil manual', 'Mobil matic', 'Motor'];
 const DEFAULT_CENTER = [-7.3166, 110.1750]; // Temanggung
 const DEFAULT_ZOOM = 12;
 
-/* Gaya peta. Alternatif tampilan klasik OSM:
-   'https://tile.openstreetmap.org/{z}/{x}/{y}.png' */
-const TILE_URL = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+/* Gaya peta: OpenStreetMap standar (gratis, tanpa API key).
+   Catatan: gaya CARTO (basemaps.cartocdn.com) sekarang butuh API key, jangan dipakai. */
+const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
 /* Layanan rute & pencarian tempat (gratis, tanpa API key) */
 const OSRM = 'https://router.project-osrm.org/route/v1/driving/';

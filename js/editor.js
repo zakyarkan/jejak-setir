@@ -42,7 +42,7 @@ function initMap() {
   const last = latestTrip();
   const lp = last && last.points && last.points[last.points.length - 1];
   map = L.map('map').setView(lp ? [lp.lat, lp.lng] : DEFAULT_CENTER, DEFAULT_ZOOM);
-  L.tileLayer(TILE_URL, {attribution: TILE_ATTR, subdomains: 'abcd', maxZoom: 19}).addTo(map);
+  L.tileLayer(TILE_URL, {attribution: TILE_ATTR, maxZoom: 19}).addTo(map);
   map.on('click', e => setPoint(ed.active, e.latlng.lat, e.latlng.lng, null));
   drawMarkers();
   drawRoute();

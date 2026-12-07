@@ -33,7 +33,7 @@ function openDetail(id) {
   if (typeof L !== 'undefined' && pts.length) {
     setTimeout(() => {
       detailMap = L.map('detailMap', {zoomControl: false});
-      L.tileLayer(TILE_URL, {attribution: TILE_ATTR, subdomains: 'abcd', maxZoom: 19}).addTo(detailMap);
+      L.tileLayer(TILE_URL, {attribution: TILE_ATTR, maxZoom: 19}).addTo(detailMap);
       const g = t.geom && t.geom.length > 1 ? t.geom : pts.map(p => [p.lat, p.lng]);
       routeLines(g, t.source === 'lurus', detailMap, 4.5);
       pts.forEach((p, i) => {

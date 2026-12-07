@@ -6,7 +6,7 @@
    Setiap kali mengubah file CSS/JS, naikkan angka VERSION
    supaya HP mengambil versi terbaru.
    ========================================================= */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'jejak-setir-' + VERSION;
 
 const APP_FILES = [
