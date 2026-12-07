@@ -1,0 +1,70 @@
+/* =========================================================
+   BADGE: medali, warna tiap tingkat, grid koleksi, popup
+   ========================================================= */
+
+/* ---------- Medali ---------- */
+/* --c1 = kilau, --c2 = warna utama, --c3 = bayangan */
+.medal {
+  width: 78px; height: 78px; margin: 0 auto 8px; border-radius: 50%;
+  display: grid; place-items: center; position: relative;
+  --c1: #ffe58a; --c2: #f2b705; --c3: #b88400;
+  background: radial-gradient(circle at 32% 26%, var(--c1), var(--c2) 58%, var(--c3));
+  box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 6px 14px color-mix(in srgb, var(--c2) 40%, transparent);
+}
+.medal::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 2px dashed rgba(20,20,20,.28); }
+.medal .em { font-size: 31px; line-height: 1; }
+.medal .num { font-family: var(--mono); font-weight: 700; font-size: 21px; color: #1b1e23; letter-spacing: -.04em; line-height: 1; text-align: center; }
+.medal .num small { display: block; font-size: 10px; letter-spacing: .05em; margin-top: 1px; }
+
+/* ---------- Warna medali (dipilih lewat "tone" di js/config.js) ---------- */
+.t-bronze  { --c1: #f5c79c; --c2: #d0884a; --c3: #8d521f; }
+.t-silver  { --c1: #ffffff; --c2: #c2c9d1; --c3: #7d8691; }
+.t-gold    { --c1: #ffe58a; --c2: #f2b705; --c3: #a67700; }
+.t-diamond { --c1: #dff6ff; --c2: #6cc6f0; --c3: #2b78b8; }
+.t-green   { --c1: #b8f0cf; --c2: #3cbf75; --c3: #1b7a45; }
+.t-purple  { --c1: #e3d4ff; --c2: #9b74f0; --c3: #5b38b0; }
+.t-night   { --c1: #a9b6ff; --c2: #4e5fd6; --c3: #232c7a; }
+.t-fire    { --c1: #ffd0a6; --c2: #ff7a36; --c3: #b83c0a; }
+
+/* ---------- Badge yang masih terkunci ---------- */
+.locked .medal { background: var(--soft); box-shadow: inset 0 0 0 2px var(--line); }
+.locked .medal::before { border-color: var(--line); }
+.locked .medal .em, .locked .medal .num { filter: grayscale(1); opacity: .35; color: var(--muted); }
+
+/* ---------- Grid koleksi ---------- */
+.bgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 10px; }
+.bdg { text-align: center; background: none; border: 0; padding: 0; }
+.bdg .bt { font-weight: 700; font-size: 13px; line-height: 1.25; }
+.bdg .bs { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.mini { height: 5px; border-radius: 3px; background: var(--soft); margin: 6px 10px 0; overflow: hidden; }
+.mini i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+
+/* ringkasan "x dari 14 badge" */
+.bsum { display: flex; align-items: center; gap: 14px; }
+.bsum .ring { flex: none; }
+.bsum .ring .track { stroke: var(--soft); }
+.bsum .ring .bar { stroke: var(--accent); }
+.bsum .ring text { fill: var(--ink); font-family: var(--mono); font-size: 15px; font-weight: 800; }
+.bsum b { font-size: 16px; }
+.bsum .muted { font-size: 13px; }
+
+/* ---------- Popup badge baru / info badge ---------- */
+.celebrate { position: fixed; inset: 0; z-index: 1300; background: rgba(10,12,15,.72); display: none; align-items: center; justify-content: center; padding: 24px; }
+.celebrate.show { display: flex; }
+.cbox { background: var(--card); border-radius: 26px; padding: 26px 22px 20px; text-align: center; max-width: 340px; width: 100%; position: relative; overflow: hidden; animation: pop .35s cubic-bezier(.2,1.4,.4,1); }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+.cbox .label { margin-bottom: 14px; }
+.cbox .label.new { color: var(--accent); }
+.cbox .medal { width: 120px; height: 120px; animation: spin 1s ease; }
+.cbox .medal .em { font-size: 50px; }
+.cbox .medal .num { font-size: 32px; }
+@keyframes spin { from { transform: rotateY(180deg) scale(.6); } to { transform: none; } }
+.cbox h3 { margin: 6px 0 4px; font-size: 21px; }
+.cbox .cdesc { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+.cbox .cdesc.tight { margin-bottom: 8px; }
+.cbox .cprog { margin: 0 0 18px; font-size: 13.5px; font-weight: 600; }
+
+/* konfeti */
+.confetti { position: absolute; inset: 0; pointer-events: none; }
+.confetti i { position: absolute; top: -10px; width: 8px; height: 12px; border-radius: 2px; animation: fall 1.8s ease-in forwards; }
+@keyframes fall { to { transform: translateY(460px) rotate(540deg); opacity: 0; } }

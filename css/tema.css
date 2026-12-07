@@ -1,0 +1,68 @@
+/* =========================================================
+   TEMA
+   Ubah warna, font, sudut, dan tinggi peta di file ini.
+   Semua file CSS lain mengambil nilai dari variabel di sini.
+   ========================================================= */
+
+:root {
+  /* --- Warna dasar (mode terang) --- */
+  --bg: #f3f0e8;           /* latar halaman */
+  --card: #ffffff;         /* latar kartu */
+  --ink: #1b1e23;          /* teks utama */
+  --muted: #6a707a;        /* teks sekunder / keterangan */
+  --line: #e4dfd3;         /* garis & border */
+  --soft: #efeadf;         /* latar tombol abu, slot kosong */
+
+  /* --- Aksen --- */
+  --accent: #f2b705;       /* kuning marka jalan: tombol utama, progres */
+  --accent-dark: #c79500;  /* ujung gelap gradasi progres */
+  --accent-ink: #1b1e23;   /* teks di atas warna aksen */
+
+  /* --- "Aspal": header, kartu total km, kotak km --- */
+  --road: #23272e;
+  --road-2: #30353e;       /* elemen di dalam area aspal */
+  --road-track: #3a3f48;   /* jalur progres yang belum terisi */
+  --road-text: #ffffff;
+  --road-muted: #aab0b9;
+
+  /* --- Warna status & peta --- */
+  --ok: #1d9a57;           /* titik awal (A) */
+  --danger: #d14343;       /* tujuan (B), tombol hapus */
+  --blue: #1a73e8;         /* titik singgah, chip PP */
+  --route: #1a73e8;        /* garis rute di peta */
+  --route-casing: #ffffff; /* garis tepi rute */
+
+  /* --- Bentuk --- */
+  --r: 18px;               /* sudut kartu */
+  --r-sm: 12px;            /* sudut input & tombol kecil */
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(40,30,0,.06);
+
+  /* --- Font (kalau diganti, ganti juga link Google Fonts di index.html) --- */
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-size: 15px;
+
+  /* --- Peta --- */
+  --map-height: 44vh;
+  --map-min: 270px;
+  --map-max: 460px;
+
+  color-scheme: light;
+}
+
+/* --- Mode gelap (otomatis mengikuti pengaturan HP) ---
+   Kalau ingin selalu terang, hapus seluruh blok @media di bawah ini. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317;
+    --card: #1b1e24;
+    --ink: #eceef2;
+    --muted: #959ca7;
+    --line: #2a2e36;
+    --soft: #23272e;
+    --road: #0b0d10;
+    --road-2: #1d2026;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}

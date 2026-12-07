@@ -1,0 +1,39 @@
+/* =========================================================
+   HALAMAN RIWAYAT + panel detail perjalanan + pengaturan
+   ========================================================= */
+
+/* ---------- Judul bulan ---------- */
+.month { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 4px 8px; display: flex; justify-content: space-between; }
+.month:first-child { margin-top: 4px; }
+
+/* ---------- Kartu perjalanan ---------- */
+.trip { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; width: 100%; text-align: left; box-shadow: var(--shadow); }
+.trip .d { flex: none; width: 44px; text-align: center; border-right: 1px solid var(--line); padding-right: 10px; }
+.trip .d b { display: block; font-size: 19px; font-family: var(--mono); line-height: 1.1; }
+.trip .d small { font-size: 11px; color: var(--muted); font-weight: 600; }
+.trip .m { flex: 1; min-width: 0; }
+.trip .route { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trip .sub { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+.trip .km { flex: none; font-family: var(--mono); font-weight: 700; font-size: 16px; text-align: right; }
+.trip .km small { display: block; font-family: var(--font); font-size: 11px; color: var(--muted); font-weight: 600; }
+
+/* ---------- Panel detail ---------- */
+.detail-title { margin-bottom: 4px; }
+.detail-date { color: var(--muted); font-size: 13.5px; margin-bottom: 12px; }
+#detailMap { height: 220px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 12px; }
+.detail-card { padding: 4px 16px; }
+.kv .km-val { font-family: var(--mono); font-size: 16px; }
+.kv.note { display: block; }
+.kv.note span { display: block; }
+.kv.note span:first-child { margin-bottom: 4px; }
+.kv.note span:last-child { text-align: left; font-weight: 500; white-space: pre-wrap; }
+
+/* ---------- Panel pengaturan & backup ---------- */
+.settings-note { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+.settings-foot { color: var(--muted); font-size: 12px; text-align: center; }
+.mt-10 { margin-top: 10px; }
+.vlist .vi { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.vlist .vi:last-child { border-bottom: 0; }
+.vlist .veh-name { flex: 1; font-weight: 600; }
+.veh-add { display: flex; gap: 10px; margin-top: 10px; }
+.veh-add .input { flex: 1; padding: 10px 12px; }

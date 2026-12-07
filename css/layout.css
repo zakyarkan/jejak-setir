@@ -1,0 +1,63 @@
+/* =========================================================
+   LAYOUT: kerangka halaman, header, navigasi bawah
+   ========================================================= */
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--font-size);
+  line-height: 1.45;
+}
+body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* ---------- Header ---------- */
+.top {
+  position: sticky; top: 0; z-index: 1100;
+  background: var(--road); color: var(--road-text);
+  padding: calc(10px + env(safe-area-inset-top)) 16px 13px;
+  display: flex; align-items: center; gap: 10px;
+}
+/* garis marka jalan putus-putus di bawah header */
+.top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 22px, transparent 22px 40px);
+}
+.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--road-2); display: grid; place-items: center; flex: none; }
+.logo svg { stroke: var(--accent); }
+.logo svg circle.hub { fill: var(--accent); }
+.brand b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+.brand small { color: var(--road-muted); font-size: 11.5px; font-weight: 500; }
+.icon-btn { margin-left: auto; background: var(--road-2); border: 0; color: var(--road-text); width: 40px; height: 40px; border-radius: var(--r-sm); display: grid; place-items: center; }
+
+/* ---------- Isi halaman ---------- */
+main { max-width: 640px; margin: 0 auto; padding: 16px 14px; }
+.view { display: none; animation: fade .2s ease; }
+.view.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+h2 { font-size: 21px; margin: 2px 0 12px; letter-spacing: -.015em; }
+
+.foot { text-align: center; font-size: 11.5px; color: var(--muted); margin: 20px 0 6px; }
+.foot a { color: inherit; }
+
+/* ---------- Navigasi bawah ---------- */
+.nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100;
+  background: var(--card); border-top: 1px solid var(--line);
+  display: flex; justify-content: space-around; align-items: flex-end;
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+}
+.nav button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--muted); padding: 4px 10px; min-width: 64px; }
+.nav button.active { color: var(--ink); }
+.nav svg { width: 24px; height: 24px; stroke: var(--muted); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nav button.active svg { stroke: var(--ink); }
+/* tombol + Catat di tengah */
+.nav .add { transform: translateY(-10px); }
+.nav .add .plus { width: 54px; height: 54px; border-radius: 18px; background: var(--accent); display: grid; place-items: center; box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 45%, transparent); }
+.nav .add .plus svg { stroke: var(--accent-ink); stroke-width: 2.6; }

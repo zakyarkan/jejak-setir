@@ -1,0 +1,66 @@
+/* =========================================================
+   HALAMAN CATAT: peta, input titik, kotak km, pin peta
+   ========================================================= */
+
+/* ---------- Peta ---------- */
+.map-wrap { position: relative; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); margin-bottom: 12px; background: var(--soft); }
+#map { height: var(--map-height); min-height: var(--map-min); max-height: var(--map-max); z-index: 1; }
+.map-hint { position: absolute; z-index: 500; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(27,30,35,.88); color: #fff; font-size: 12.5px; padding: 7px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; max-width: 92%; overflow: hidden; text-overflow: ellipsis; }
+.map-hint b { color: var(--accent); }
+.map-status { position: absolute; z-index: 500; left: 10px; bottom: 10px; background: var(--card); color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 6px 10px; border-radius: 10px; box-shadow: var(--shadow); display: none; }
+.map-status.show { display: block; }
+.map-fail { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted); font-size: 14px; }
+.leaflet-control-attribution { font-size: 10px; }
+
+/* ---------- Pintasan (mulai dari tujuan terakhir, dll.) ---------- */
+.quick { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 10px; scrollbar-width: none; }
+.quick button { flex: none; border: 1px dashed var(--line); background: var(--card); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; }
+
+/* ---------- Daftar titik A / singgah / B ---------- */
+.pts { position: relative; }
+.pts::before { content: ""; position: absolute; left: 15px; top: 22px; bottom: 22px; border-left: 2px dotted var(--line); }
+.pt { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pt-dot { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: var(--card); border: 2px solid var(--line); color: var(--muted); z-index: 1; }
+.pt.set .pt-dot { color: #fff; }
+.pt.set.start .pt-dot { background: var(--ok); border-color: var(--ok); }
+.pt.set.end .pt-dot { background: var(--danger); border-color: var(--danger); }
+.pt.set.stop .pt-dot { background: var(--blue); border-color: var(--blue); }
+.pt-field { flex: 1; position: relative; min-width: 0; }
+.pt-field input { width: 100%; border: 1.5px solid var(--line); background: var(--card); border-radius: var(--r-sm); padding: 11px 12px; outline: none; font-size: 15px; }
+.pt.active .pt-field input { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.pt-btn { flex: none; width: 40px; height: 42px; border: 0; border-radius: var(--r-sm); background: var(--soft); display: grid; place-items: center; }
+.pt-btn.x { background: transparent; color: var(--muted); }
+.pt-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px 40px; }
+
+/* hasil pencarian tempat */
+.results { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.18); z-index: 1050; overflow: hidden; display: none; }
+.results.show { display: block; }
+.results button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; }
+.results button:last-child { border-bottom: 0; }
+.results b { display: block; font-size: 14px; }
+.results span { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.results .info { padding: 12px; font-size: 13px; color: var(--muted); }
+
+/* ---------- Kotak km ---------- */
+.kmbox { background: var(--road); color: var(--road-text); border-radius: var(--r); padding: 14px 16px; margin-bottom: 14px; }
+.kmbox .calc { font-size: 13px; color: #c5c9cf; min-height: 19px; }
+.kmbox .calc b { color: var(--road-text); }
+.kmbox .calc .edited { color: var(--accent); }
+.kmline { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.kmline input { width: 100%; font-family: var(--mono); font-weight: 700; font-size: 30px; background: var(--road-2); border: 1.5px solid transparent; color: var(--road-text); border-radius: var(--r-sm); padding: 8px 12px; outline: none; }
+.kmline input:focus { border-color: var(--accent); }
+.kmline .u { font-weight: 800; color: var(--accent); font-size: 18px; }
+.kmbox .reset { background: none; border: 0; color: var(--accent); font-weight: 700; font-size: 12.5px; padding: 6px 0 0; display: none; }
+.kmbox .reset.show { display: inline-block; }
+
+/* ---------- Tombol simpan & bar mode edit ---------- */
+.btn-save { font-size: 16px; padding: 15px; }
+.editing-bar { display: none; align-items: center; gap: 10px; background: color-mix(in srgb, var(--blue) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent); padding: 10px 12px; border-radius: 14px; margin-bottom: 12px; font-size: 13.5px; font-weight: 600; }
+.editing-bar.show { display: flex; }
+
+/* ---------- Pin di peta (dipakai juga di peta detail) ---------- */
+.mk { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: grid; place-items: center; border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.35); }
+.mk span { transform: rotate(45deg); color: #fff; font-weight: 800; font-size: 12px; font-family: var(--font); }
+.mk.start { background: var(--ok); }
+.mk.end { background: var(--danger); }
+.mk.stop { background: var(--blue); }

@@ -1,0 +1,92 @@
+/* =========================================================
+   KOMPONEN UMUM: kartu, tombol, chip, input, saklar,
+   bintang, banner, toast, panel bawah (sheet)
+   ========================================================= */
+
+/* ---------- Kartu & teks ---------- */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+.label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 700; margin: 0 0 10px; }
+.label.flush { margin: 0; }
+.section-label { margin-left: 4px; }
+.muted { color: var(--muted); }
+.row { display: flex; align-items: center; gap: 10px; }
+.spacer { flex: 1; }
+
+/* ---------- Tombol ---------- */
+.btn { border: 0; border-radius: 14px; padding: 13px 16px; font-weight: 700; background: var(--soft); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.dark { background: var(--road); color: var(--road-text); }
+.btn.ghost { background: transparent; border: 1.5px solid var(--line); }
+.btn.danger { background: transparent; color: var(--danger); border: 1.5px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+.btn.block { width: 100%; }
+.btn.sm { padding: 9px 12px; font-size: 13.5px; border-radius: 11px; }
+.btn:disabled { opacity: .45; }
+.btn-row { display: flex; gap: 10px; }
+.btn-row > .btn { flex: 1; }
+.btn-row > .btn.wide { flex: 2; }
+
+/* ---------- Chip (label kecil) ---------- */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600; color: var(--muted); }
+.chip.y { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; }
+.chip.b { background: color-mix(in srgb, var(--blue) 15%, transparent); color: var(--blue); }
+
+/* ---------- Form ---------- */
+.field { margin-bottom: 14px; }
+.field > label, .field > .flabel { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.field input[type=datetime-local],
+.field select,
+.field textarea,
+.field input[type=text],
+.input {
+  width: 100%; border: 1.5px solid var(--line); background: var(--card);
+  border-radius: var(--r-sm); padding: 11px 12px; outline: none; font-size: 15px;
+}
+.field textarea { min-height: 80px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus, .input:focus { border-color: var(--accent); }
+
+/* ---------- Baris dengan saklar ---------- */
+.toggle { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); margin-bottom: 10px; }
+.toggle + .field { margin-top: 14px; }
+.toggle .t { flex: 1; }
+.toggle .t b { display: block; font-size: 14px; }
+.toggle .t small { color: var(--muted); font-size: 12.5px; }
+.switch { position: relative; width: 48px; height: 28px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.switch span { position: absolute; inset: 0; background: var(--line); border-radius: 999px; transition: .2s; }
+.switch span::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::after { transform: translateX(20px); }
+
+/* ---------- Rating bintang ---------- */
+.stars { display: flex; gap: 6px; }
+.stars button { border: 0; background: var(--soft); border-radius: var(--r-sm); width: 48px; height: 44px; font-size: 22px; filter: grayscale(1); opacity: .5; transition: .15s; }
+.stars button.on { filter: none; opacity: 1; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.stars-cap { font-size: 12.5px; color: var(--muted); margin-top: 6px; min-height: 18px; }
+
+/* ---------- Banner pengingat ---------- */
+.banner { display: flex; gap: 10px; align-items: center; background: color-mix(in srgb, var(--accent) 16%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; font-size: 13.5px; }
+.banner .ico { font-size: 20px; }
+.banner .txt { flex: 1; }
+
+/* ---------- Keadaan kosong ---------- */
+.empty { text-align: center; padding: 26px 12px; }
+.empty .big { font-size: 40px; }
+.empty p { color: var(--muted); font-size: 14px; margin: 6px 0 14px; }
+
+/* ---------- Panel bawah (detail & pengaturan) ---------- */
+.backdrop { position: fixed; inset: 0; z-index: 1200; background: rgba(10,12,15,.55); display: none; align-items: flex-end; justify-content: center; }
+.backdrop.show { display: flex; }
+.sheet { background: var(--bg); width: 100%; max-width: 640px; max-height: 90vh; overflow: auto; border-radius: 22px 22px 0 0; padding: 10px 16px calc(20px + env(safe-area-inset-bottom)); animation: up .22s ease; }
+@keyframes up { from { transform: translateY(40px); opacity: .5; } to { transform: none; opacity: 1; } }
+.grab { width: 42px; height: 5px; border-radius: 3px; background: var(--line); margin: 4px auto 12px; }
+
+/* baris "label : nilai" */
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.kv:last-child { border-bottom: 0; }
+.kv span:first-child { color: var(--muted); }
+.kv span:last-child { text-align: right; font-weight: 600; }
+.kv.plain { border: 0; padding-top: 0; }
+
+/* ---------- Toast (notifikasi singkat) ---------- */
+.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: var(--road); color: var(--road-text); padding: 11px 16px; border-radius: 14px; font-size: 14px; font-weight: 600; z-index: 1400; opacity: 0; pointer-events: none; transition: .25s; max-width: 90%; text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%); }
