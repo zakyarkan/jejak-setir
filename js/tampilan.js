@@ -87,6 +87,17 @@ function renderHome(C) {
     : '';
   const bbGo = $('#bbGo');
   if (bbGo) bbGo.onclick = openSettings;
+
+  // tawaran instal aplikasi (muncul hanya di browser yang mendukung)
+  const ib = $('#installBanner');
+  const canInstall = typeof installPrompt !== 'undefined' && installPrompt;
+  ib.innerHTML = canInstall
+    ? `<div class="banner"><span class="ico">📲</span>
+        <span class="txt">Pasang Jejak Setir di layar utama supaya bisa dibuka seperti aplikasi.</span>
+        <button class="btn sm primary" id="ibGo">Instal</button></div>`
+    : '';
+  const ibGo = $('#ibGo');
+  if (ibGo) ibGo.onclick = installApp;
 }
 
 /* Grafik batang km 8 minggu terakhir (warna di css/beranda.css) */

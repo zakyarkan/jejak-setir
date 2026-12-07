@@ -9,7 +9,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jejak Setir">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323272e'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23f2b705' stroke-width='6'/%3E%3Cpath d='M13 31h38M32 31v20' stroke='%23f2b705' stroke-width='5'/%3E%3Ccircle cx='32' cy='31' r='6' fill='%23f2b705'/%3E%3C/svg%3E">
+<!-- Supaya bisa diinstal sebagai aplikasi -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
 <!-- Font (kalau diganti, ubah juga --font di css/tema.css) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,6 +46,7 @@
 <main>
   <!-- ================= BERANDA ================= -->
   <section class="view active" id="view-home">
+    <div id="installBanner"></div>
     <div id="backupBanner"></div>
 
     <div class="hero">

@@ -24,8 +24,13 @@ js/
   detail.js         ← panel detail perjalanan
   pengaturan.js     ← backup, impor, daftar kendaraan
   selebrasi.js      ← popup badge baru
-  app.js            ← navigasi & menjalankan aplikasi (dimuat terakhir)
+  app.js            ← navigasi, instal aplikasi, menjalankan aplikasi (dimuat terakhir)
+icons/              ← ikon aplikasi (PNG)
+manifest.webmanifest← nama & ikon aplikasi saat diinstal
+sw.js               ← service worker (syarat instal + bisa dibuka saat sinyal lemah)
 ```
+
+**Penting:** setiap kali mengubah file CSS/JS, buka `sw.js` lalu naikkan `VERSION` (misalnya `'v1'` → `'v2'`) supaya aplikasi di HP mengambil versi terbaru.
 
 ## Contoh ubah tampilan
 - **Ganti warna aksen kuning** → `css/tema.css`, ubah `--accent`.
